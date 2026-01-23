@@ -13,8 +13,10 @@ class BoostyMilker < Formula
     # Создаем виртуальное окружение
     venv = virtualenv_create(libexec, "python3.11")
     
-    # Полный список зависимостей в порядке установки
+    # Максимально полный список зависимостей для aiohttp и окружения
+    # Порядок важен: от базовых к зависимым
     dependencies = [
+      "typing_extensions",
       "idna",
       "multidict",
       "propcache", 
@@ -24,14 +26,15 @@ class BoostyMilker < Formula
       "aiohappyeyeballs",
       "async-timeout",
       "attrs",
+      "charset-normalizer",
       "colorama",
       "tqdm",
       "aiohttp"
     ]
 
     dependencies.each do |dep|
-      # Используем pip install с --ignore-installed чтобы избежать конфликтов версий
-      # и --no-deps, так как мы сами контролируем порядок
+      # --ignore-installed: игнорировать, если что-то уже есть в системе (мы хотим в venv)
+      # --no-deps: мы сами управляем зависимостями, чтобы ничего не забыть
       venv.pip_install dep
     end
     
