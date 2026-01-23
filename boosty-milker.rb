@@ -3,8 +3,8 @@ class BoostyMilker < Formula
 
   desc "CLI tool to download photos from Boosty"
   homepage "https://github.com/F3T1W/BoostyMilker"
-  url "https://github.com/F3T1W/BoostyMilker/archive/refs/tags/v1.0.3.tar.gz"
-  sha256 "ee3fed85b56fecd1824ef9d26523ea5c2eb5d91648d31ae5c31835e3d355cfc3"
+  url "https://github.com/F3T1W/BoostyMilker/archive/refs/tags/v1.0.4.tar.gz"
+  sha256 "18b553f7d8f5bf3ef59065b60c34311f8ccbca4e523bd4f8b004df4704db0f86"
   license "MIT"
 
   depends_on "python@3.11"
