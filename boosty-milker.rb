@@ -10,7 +10,16 @@ class BoostyMilker < Formula
   depends_on "python@3.11"
 
   def install
-    virtualenv_install_with_resources
+    # Создаем виртуальное окружение
+    venv = virtualenv_create(libexec, "python3.11")
+    
+    # Явно устанавливаем зависимости
+    venv.pip_install "aiohttp"
+    venv.pip_install "tqdm"
+    venv.pip_install "colorama"
+    
+    # Устанавливаем сам пакет
+    venv.pip_install_and_link buildpath
   end
 
   test do
