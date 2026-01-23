@@ -13,10 +13,23 @@ class BoostyMilker < Formula
     # Создаем виртуальное окружение
     venv = virtualenv_create(libexec, "python3.11")
     
-    # Явно устанавливаем зависимости
-    venv.pip_install "aiohttp"
-    venv.pip_install "tqdm"
-    venv.pip_install "colorama"
+    # Устанавливаем зависимости с их под-зависимостями
+    # Порядок важен для некоторых библиотек
+    dependencies = [
+      "multidict",
+      "yarl",
+      "frozenlist",
+      "aiosignal",
+      "async-timeout",
+      "attrs",
+      "aiohttp",
+      "tqdm",
+      "colorama"
+    ]
+
+    dependencies.each do |dep|
+      venv.pip_install dep
+    end
     
     # Устанавливаем сам пакет
     venv.pip_install_and_link buildpath
