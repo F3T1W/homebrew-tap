@@ -13,21 +13,25 @@ class BoostyMilker < Formula
     # Создаем виртуальное окружение
     venv = virtualenv_create(libexec, "python3.11")
     
-    # Устанавливаем зависимости с их под-зависимостями
-    # Порядок важен для некоторых библиотек
+    # Полный список зависимостей в порядке установки
     dependencies = [
+      "idna",
       "multidict",
+      "propcache", 
       "yarl",
       "frozenlist",
       "aiosignal",
+      "aiohappyeyeballs",
       "async-timeout",
       "attrs",
-      "aiohttp",
+      "colorama",
       "tqdm",
-      "colorama"
+      "aiohttp"
     ]
 
     dependencies.each do |dep|
+      # Используем pip install с --ignore-installed чтобы избежать конфликтов версий
+      # и --no-deps, так как мы сами контролируем порядок
       venv.pip_install dep
     end
     
